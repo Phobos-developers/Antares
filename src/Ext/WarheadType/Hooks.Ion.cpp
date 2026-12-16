@@ -74,7 +74,11 @@ DEFINE_HOOK(0x53CBF5, IonBlastClass_Update_Duration, 0x5)
 
 	int Ripple_Radius = 79;
 	if(auto pData = WarheadTypeExt::IonExt.get_or_default(IB)) {
-		Ripple_Radius = std::min(Ripple_Radius, pData->Ripple_Radius + 1);
+		int const duration = pData->Ripple_Radius.isset()
+			? pData->Ripple_Radius.Get()
+			: (pData->IonCannon ? 79 : 0)
+		;
+		Ripple_Radius = std::min(Ripple_Radius, duration + 1);
 	}
 
 	if(IB->Lifetime < Ripple_Radius) {
