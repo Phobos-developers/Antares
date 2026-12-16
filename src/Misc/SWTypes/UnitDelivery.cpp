@@ -153,8 +153,16 @@ void UnitDeliveryStateMachine::PlaceUnits()
 						ItemBuilding->DiscoveredBy(this->Super->Owner);
 						ItemBuilding->IsReadyToCommence = 1;
 					}
-				} else if(pType->BalloonHover || pType->JumpJet) {
-					Item->Scatter(CoordStruct::Empty, true, false);
+				} else {
+					if(pType->BalloonHover || pType->JumpJet) {
+						Item->Scatter(CoordStruct::Empty, true, false);
+					}
+
+					// The release Ares 3.0p1 checks the current mission after placement:
+					// non-human Area Guard (11) units are queued to Hunt (15) immediately.
+					if(Item->CurrentMission == Mission::Area_Guard && !pOwner->IsControlledByHuman()) {
+						Item->QueueMission(Mission::Hunt, true);
+					}
 				}
 
 				if(auto pItemData = TechnoExt::ExtMap.Find(Item)) {
