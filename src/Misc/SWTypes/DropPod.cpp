@@ -17,7 +17,7 @@ void SW_DropPod::Initialize(SWTypeExt::ExtData *pData)
 	pData->EVA_Ready = VoxClass::FindIndex("EVA_DropPodReady");
 	pData->EVA_Activated = VoxClass::FindIndex("EVA_DropPodActivated");
 
-	pData->SW_AITargetingType = SuperWeaponAITargetingMode::ParaDrop;
+	pData->SW_AITargetingType = SuperWeaponAITargetingMode::DropPod;
 	pData->SW_Cursor = MouseCursorType::ParaDrop;
 }
 
