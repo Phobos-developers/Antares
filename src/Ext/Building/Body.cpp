@@ -647,12 +647,14 @@ bool BuildingExt::ExtData::InfiltratedBy(HouseClass *Enterer) {
 	}
 
 
-	int bounty = 0;
-	int available = Owner->Available_Money();
-	if(pTypeExt->StolenMoneyAmount > 0) {
-		bounty = pTypeExt->StolenMoneyAmount;
-	} else if(pTypeExt->StolenMoneyPercentage > 0.0f) {
-		bounty = static_cast<int>(available * pTypeExt->StolenMoneyPercentage);
+	// Ares 3.0p1 uses the fixed amount as a cap when a positive percentage is set.
+	int const available = Owner->Available_Money();
+	int const amount = pTypeExt->StolenMoneyAmount;
+	float const percentage = pTypeExt->StolenMoneyPercentage;
+	int bounty = amount;
+	if(percentage > 0.0f) {
+		int const share = static_cast<int>(available * percentage);
+		bounty = amount > 0 ? std::min(share, amount) : share;
 	}
 	if(bounty > 0) {
 		bounty = std::min(bounty, available);
